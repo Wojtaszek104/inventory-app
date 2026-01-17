@@ -1,0 +1,26 @@
+version: "3"
+services:
+  api:
+    container_name: api
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    env_file: "api.env"
+    volumes:
+      - type: bind
+        source: ./api/src
+        target: /app/src
+  ui:
+    container_name: ui
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    tty: true
+    volumes:
+      - type: bind
+        source: ./ui/src
+        target: /app/src

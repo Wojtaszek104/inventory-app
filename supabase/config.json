@@ -1,0 +1,19 @@
+{
+  "transforms": [
+    {
+      "mode": "sql",
+      "include": "**/*.sql",
+      "emitTemplate": "{{dir}}/{{name}}.queries.ts"
+    }
+  ],
+  "srcDir": "./queries",
+  "failOnError": false,
+  "camelCaseColumnNames": true,
+  "db": {
+    "user": "postgres",
+    "host": "localhost",
+    "database": "postgres",
+    "password": "postgres",
+    "port": 54322
+  }
+}

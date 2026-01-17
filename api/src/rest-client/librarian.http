@@ -1,0 +1,78 @@
+@email = librarian@email.com
+@password = P@ssword!23 
+@role = librarian 
+@authToken = {{login.response.body.jwt}}
+
+# @name signUp
+
+POST {{baseUrl}}/auth/sign-up
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}",
+  "role": "{{role}}"
+}
+
+### 
+
+# @name login
+POST {{baseUrl}}/auth/sign-in
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###
+
+# @name borrowAccept
+PUT {{baseUrl}}/librarian/borrowed-items
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "id": 8,
+  "action": "accept"
+}
+
+###
+
+# @name returnAccept
+PUT {{baseUrl}}/librarian/borrowed-items
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "id": 8,
+  "action": "acceptReturn"
+}
+
+
+###
+
+# @name itemCreate
+# no categories 
+POST {{baseUrl}}/items
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Book",
+  "description": "A book",
+  "quantity": 1,
+  "author": {
+    "name": "Author"
+  },
+  "tagline": "Hello world"
+}
+###
+
+# @name getBorrowedItems
+GET {{baseUrl}}/librarian/borrowed-items
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+###
+

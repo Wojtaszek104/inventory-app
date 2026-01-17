@@ -1,0 +1,112 @@
+@email = user@email.com
+@password = P@ssword!23 
+@role = user 
+
+@authToken = {{login.response.body.jwt}}
+
+# @name signUp
+
+POST {{baseUrl}}/auth/sign-up
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}",
+  "role": "{{role}}"
+}
+
+###
+
+# @name login
+POST {{baseUrl}}/auth/sign-in
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###
+
+# @name getItems
+GET {{baseUrl}}/items
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name getItem 
+GET {{baseUrl}}/items/8
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name getBorrowedItems 
+GET {{baseUrl}}/borrowed-items
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name borrowItem 
+POST {{baseUrl}}/borrowed-items
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "id": 8
+}
+
+###
+
+# @name returnBorrowedItem
+PUT {{baseUrl}}/borrowed-items
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "id": 8,
+  "action": "return"
+}
+
+###
+
+# @name loseBorrowedItem
+PUT {{baseUrl}}/borrowed-items
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "id": 8,
+  "action": "lose"
+}
+
+###
+
+# @name unloseBorrowedItem
+PUT {{baseUrl}}/borrowed-items
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "id": 8,
+  "action": "found"
+}
+
+
+###
+
+# @name prolongBorrowedItem
+PUT {{baseUrl}}/borrowed-items
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "id": 8,
+  "action": "prolong"
+}
+
+###
+
+# @name findAuthors
+GET {{baseUrl}}/find-authors?query=A&page=2
+Authorization: Bearer {{authToken}}
+Content-Type: application/json

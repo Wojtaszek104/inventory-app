@@ -1,0 +1,245 @@
+openapi: 3.0.0
+info:
+  title: API
+  version: 1.0.0
+  description: API description
+servers:
+  - url: http://localhost:3000
+    description: Local server
+paths:
+  /item/{id}:
+    get:
+      tags:
+        - items
+      summary: Get item by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          example: 60f3b1b3b3b3b3b3b3b3b3b
+          schema:
+            type: string
+      responses:
+        200:
+          description: GetItemResponse
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItemWithCategories"
+        404:
+          description: Item not found
+  /items:
+    get:
+      tags:
+        - items
+      summary: Get items
+      responses:
+        200:
+          description: GetItemsResponse
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItemsArray"
+  /categories:
+    get:
+      tags:
+        - categories
+      summary: Get categories
+      responses:
+        200:
+          description: GetCategoriesResponse
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoriesArray"
+    post:
+      tags:
+        - categories
+      summary: Create category
+      description: |
+        - payload: CreateCategoryPayload
+        - schema: CreateCategorySchema
+        - response: CreateCategoryResponse
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCategoryPayload"
+      responses:
+        200:
+          description: CreateCategoryResponse
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+        409:
+          description: Category with the same name already exists.
+  /categories/{id}:
+    get:
+      tags:
+        - categories
+      summary: Get category by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          example: 66002d682d06a913ccb0164b
+          schema:
+            type: string
+      responses:
+        200:
+          description: GetCategoryResponse
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+        404:
+          description: Category not found
+    delete:
+      tags:
+        - categories
+      summary: Delete category
+      parameters:
+        - name: id
+          in: path
+          description: Category id to delete
+          required: true
+          example: 1
+          schema:
+            type: integer
+      responses:
+        400:
+          description: Category not found
+        409:
+          description: Category has items that would be orphaned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteCategoryConflict"
+
+components:
+  schemas:
+    Category:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          minLength: 3
+        description:
+          type: string
+          maxLength: 256
+      required:
+        - name
+        - description
+      example:
+        id: 66002d682d06a913ccb0164b
+        name: Category Name
+        description: Category Description
+    CreateCategoryPayload:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 3
+        description:
+          type: string
+          maxLength: 256
+      required:
+        - name
+        - description
+      example:
+        name: Category Name
+        description: Category Description
+    CategoriesArray:
+      type: array
+      items:
+        $ref: "#/components/schemas/Category"
+    DeleteCategoryConflict:
+      type: object
+      properties:
+        message:
+          type: string
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+        path:
+          type: string
+    Item:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        categories:
+          type: array
+          items:
+            type: string
+        quantity:
+          type: number
+        rating:
+          type: number
+        votes:
+          type: integer
+        author:
+          type: string
+      required:
+        - name
+        - categories
+        - quantity
+      example:
+        id: 60f3b1b3b3b3b3b3b3b3b3b
+        name: Item Name
+        description: Item Description
+        categories: ["category.id"]
+        quantity: 1000
+        rating: 4.5
+        votes: 100
+    ItemsArray:
+      type: array
+      items:
+        $ref: "#/components/schemas/Item"
+    ItemWithCategories:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        categories:
+          type: array
+          items:
+            $ref: "#/components/schemas/Category"
+        quantity:
+          type: number
+        rating:
+          type: number
+        votes:
+          type: integer
+      required:
+        - name
+        - categories
+        - quantity
+      example:
+        id: 60f3b1b3b3b3b3b3b3b3b3b
+        name: Item Name
+        description: Item Description
+        categories:
+          - id: 66002d682d06a913ccb0164b
+            name: Category Name
+        quantity: 1000
+        rating: 4.5
+        votes: 100

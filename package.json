@@ -1,0 +1,17 @@
+{
+  "name": "@ionajda/inventory",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "api",
+      "ui"
+    ]
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.44.0",
+    "stream-browserify": "^3.0.0"
+  }
+}
